@@ -1,0 +1,6 @@
+__pycache__/
+.env
+gen_ai.py
+brute_ai.py
+user_code.*
+*.exe

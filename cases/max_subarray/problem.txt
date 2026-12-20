@@ -1,0 +1,6 @@
+Given an array of n integers, print the largest sum of a non-empty contiguous subarray.
+
+Input: the first line has n. The second line has n space-separated integers.
+Output: one integer.
+
+Constraints: 1 <= n <= 100000, -10000 <= a[i] <= 10000

@@ -1,0 +1,3 @@
+Given n integers, print the length of the longest strictly increasing subsequence.
+Input: first line n, second line n integers.
+Output: one integer. Constraints: 1 <= n <= 1000, |a[i]| <= 1000.
