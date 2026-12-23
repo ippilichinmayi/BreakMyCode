@@ -13,7 +13,7 @@ int main() {
     dist[0][0] = 0;
     int dr[] = {1, -1, 0, 0}, dc[] = {0, 0, 1, -1};
     while (!q.empty()) {
-        auto [r, c] = q.top();
+        int r = q.top().first, c = q.top().second;
         q.pop();
         for (int k = 0; k < 4; k++) {
             int x = r + dr[k], y = c + dc[k];
