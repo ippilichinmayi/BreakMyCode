@@ -1,0 +1,3 @@
+Given a grid of open cells '.' and walls '#', print the fewest moves from the top-left cell to the bottom-right cell, moving up, down, left or right through open cells, or -1 if it is impossible. Both corner cells are always open.
+Input: first line n and m, then n lines of m characters.
+Output: one integer. Constraints: 1 <= n, m <= 500.

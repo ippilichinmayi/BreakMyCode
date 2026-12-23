@@ -1,0 +1,3 @@
+Given an undirected graph with n vertices numbered 1 to n and m edges, print the number of connected components. Repeated edges and self-loops are allowed.
+Input: first line n and m, then m lines with two integers u and v.
+Output: one integer. Constraints: 1 <= n <= 1000, 0 <= m <= 1000.

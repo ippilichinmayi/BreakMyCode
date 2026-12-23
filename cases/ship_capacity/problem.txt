@@ -1,0 +1,3 @@
+A belt carries n packages with positive weights, loaded in the given order. Each day you load a consecutive group of packages (possibly none) whose total weight is at most the ship capacity. Print the smallest capacity that ships everything within d days.
+Input: first line n and d, second line n weights.
+Output: one integer. Constraints: 1 <= d <= n <= 1000, 1 <= weight <= 1000.
