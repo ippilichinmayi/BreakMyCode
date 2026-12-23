@@ -1,0 +1,3 @@
+For each element of an array, print the first strictly larger element to its right, or -1 if there is none.
+Input: first line n, second line n integers.
+Output: n integers on one line. Constraints: 1 <= n <= 200000, 1 <= a[i] <= 1000000000.
