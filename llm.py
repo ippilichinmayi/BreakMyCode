@@ -35,7 +35,7 @@ def make_helpers(problem, sample_in, sample_out):
     response = None
     last_error = None
     for model in MODELS:
-        for attempt in range(2):
+        for attempt in range(4):
             try:
                 response = client.models.generate_content(
                     model=model,
@@ -46,7 +46,7 @@ def make_helpers(problem, sample_in, sample_out):
                 break
             except Exception as e:
                 last_error = e
-                time.sleep(2)
+                time.sleep(2 ** (attempt + 1))   # wait longer after each failure
         if response is not None:
             break
 
