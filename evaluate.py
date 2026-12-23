@@ -39,14 +39,14 @@ def get_helpers(problem, use_reference):
     return compile_program("gen_ai.py"), compile_program("brute_ai.py")
 
 
-def evaluate(strategies=STRATEGIES, use_reference=False):
+def evaluate(strategies=STRATEGIES, use_reference=False, only=None):
     caught = {name: 0 for name in strategies}
     sizes = {name: {} for name in strategies}   # program -> size of its failing input
-    total_wrong = total_correct = false_alarms = 0
+    total_wrong = total_correct = tested_correct = false_alarms = 0
     missed = []
     failed_problems = []
 
-    problems = sorted(os.listdir("cases"))
+    problems = only or sorted(os.listdir("cases"))
     for problem in problems:
         folder = os.path.join("cases", problem)
         wrong_files = programs_in(os.path.join(folder, "wrong"))
@@ -72,7 +72,9 @@ def evaluate(strategies=STRATEGIES, use_reference=False):
                           "caught" if failure else "missed", flush=True)
 
             for path in correct_files:
-                if find_failure(gen, brute, compile_program(path)):
+                failure = find_failure(gen, brute, compile_program(path))
+                tested_correct += 1
+                if failure:
                     false_alarms += 1
                     print("   FALSE ALARM on", path, flush=True)
         except Exception as e:
@@ -81,7 +83,8 @@ def evaluate(strategies=STRATEGIES, use_reference=False):
 
     print()
     print("Problems:", len(problems), "| wrong solutions:", total_wrong,
-          "| correct solutions:", total_correct, "| false alarms:", false_alarms)
+          "| correct solutions tested:", tested_correct, "of", total_correct,
+          "| false alarms:", false_alarms)
     # Compare sizes only on programs that every strategy caught, so the averages are fair.
     shared = set.intersection(*[set(s) for s in sizes.values()])
     for name in strategies:
@@ -95,4 +98,6 @@ def evaluate(strategies=STRATEGIES, use_reference=False):
 
 
 if __name__ == "__main__":
-    evaluate(use_reference="--reference" in sys.argv)
+    # Example: python evaluate.py grid_path next_greater
+    names = [a for a in sys.argv[1:] if a != "--reference"]
+    evaluate(use_reference="--reference" in sys.argv, only=names)

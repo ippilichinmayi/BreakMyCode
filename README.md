@@ -32,6 +32,7 @@ streamlit run app.py
 ```bash
 python evaluate.py --reference   # hand-written helpers from reference/, no API key needed
 python evaluate.py               # helpers written by Gemini
+python evaluate.py lis lcs       # only the problems you name
 ```
 
 Results with the reference helpers, 23 December 2026:
