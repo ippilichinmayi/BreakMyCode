@@ -35,14 +35,18 @@ python evaluate.py               # helpers written by Gemini
 python evaluate.py lis lcs       # only the problems you name
 ```
 
-Results with the reference helpers, 23 December 2026:
+Results on 23 December 2026, with 1,000 tests per strategy:
 
-| Strategy (1,000 tests each) | Wrong solutions caught | Average tokens in failing input |
-|---|---|---|
-| Small to large | 41 of 44 | 4.4 |
-| Random at max size | 41 of 44 | 8.5 |
+| Helpers | Strategy | Wrong solutions caught | Average tokens in failing input |
+|---|---|---|---|
+| Gemini | Small to large | 41 of 44 | about 4.5 |
+| Gemini | Random at max size | 41 of 44 | about 9.3 |
+| Reference | Small to large | 41 of 44 | 4.4 |
+| Reference | Random at max size | 41 of 44 | 8.5 |
 
-There were no false alarms on the 18 correct solutions. These numbers measure the testing engine only. They do not show how often Gemini writes correct helpers, which `python evaluate.py` measures.
+There were no false alarms on the 18 correct solutions with either set of helpers.
+
+The Gemini row combines two runs. In the first, `next_greater` stopped because Gemini was unavailable (503) and `grid_path` stopped because a test program did not compile on an older compiler. Both were rerun after a fix. The averages are approximate because they are combined from rounded figures. Gemini can write different helpers each time, so results may vary.
 
 ### What it misses
 
