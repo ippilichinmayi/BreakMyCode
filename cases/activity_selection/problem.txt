@@ -1,0 +1,3 @@
+Given n activities with start and end times, print the largest number you can attend without overlap. An activity may start exactly when another one ends.
+Input: first line n, then n lines with start and end.
+Output: one integer. Constraints: 1 <= n <= 1000, 0 <= start < end <= 1000000.
