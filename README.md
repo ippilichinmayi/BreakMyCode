@@ -25,6 +25,14 @@ Set `GEMINI_API_KEY` in your environment, then start the app:
 streamlit run app.py
 ```
 
+## Public demo
+
+`demo/streamlit_app.py` is a version that is safe to host. It only runs the solutions stored in `cases/`, uses the brute forces in `reference/`, and needs no API key. The full app must not be hosted publicly, because it runs any code pasted into it without a sandbox.
+
+```bash
+streamlit run demo/streamlit_app.py
+```
+
 ## Evaluation
 
 `cases/` has 15 problems with 44 wrong and 18 correct solutions in Python and C++. The bugs were planted on purpose. Topics: dynamic programming, binary search, graphs, strings, stacks, prefix sums, greedy and intervals.
