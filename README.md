@@ -4,6 +4,8 @@ Finds a small input that makes your competitive programming solution fail.
 
 Paste a problem statement, its sample and your C++ or Python solution. BreakMyCode asks Gemini for a slow but simple brute force and a random input generator, then compares your solution with the brute force until the outputs differ.
 
+**Try the demo:** https://breakmycode.streamlit.app
+
 ## How it works
 
 1. Gemini writes `brute_ai.py` and `gen_ai.py` for the problem.
